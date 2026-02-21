@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            width: 300px;
+            font-family: sans-serif;
+            padding: 15px;
+            background-color: #f8f9fa;
+        }
+
+        h3 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        /* Style for the dropdown container */
+        .input-group {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+        /* Modern Select Styling */
+        select,
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+            /* Ensures padding doesn't affect width */
+            font-size: 14px;
+        }
+
+        select:focus,
+        input[type="text"]:focus {
+            border-color: #007bff;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            cursor: pointer;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .result {
+            margin-top: 15px;
+            padding: 10px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            background: white;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #444;
+        }
+    </style>
+</head>
+
+<body>
+    <h3>AI Speedometer</h3>
+
+    <div class="input-group">
+        <label for="userApiKey">API Key (Stored Locally)</label>
+        <div class="key-container">
+            <input type="password" id="userApiKey" placeholder="Paste your key here...">
+        </div>
+        <p style="font-size: 9px; color: #999; margin: 2px 0 10px 0;">Keys are sent in headers, never stored on server.
+        </p>
+    </div>
+
+    <div class="input-group">
+        <label for="modelSelect">Choose a Model</label>
+        <select id="modelSelect">
+            <option value="gemini">Gemini 2.5 Flash (Cloud)</option>
+            <option value="groq">Groq Llama 3.3 (LPU)</option>
+            <option value="ollama">Ollama (Local)</option>
+            <option value="openai">OpenAI gpt-4o</option>-->
+        </select>
+    </div>
+
+    <div class="input-group">
+        <label for="prompt">Your Prompt</label>
+        <input type="text" id="prompt" placeholder="Ask something fast...">
+    </div>
+
+    <button id="runBtn">Run Benchmark</button>
+
+    <div id="status" style="margin-top: 10px; font-size: 13px; color: #666;"></div>
+    <div id="statsLine" style="display: none; font-weight: bold; margin-top: 10px; color: #007bff; font-size: 13px;">
+    </div>
+    <div id="answerArea"
+        style="margin-top: 10px; white-space: pre-wrap; font-family: monospace; font-size: 12px; background: #eee; padding: 10px; border-radius: 4px; max-height: 150px; overflow-y: auto;">
+    </div>
+    <div id="results"></div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>
